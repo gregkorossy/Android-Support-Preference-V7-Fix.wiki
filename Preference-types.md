@@ -72,8 +72,8 @@ Name | Default value | Description
 Name | Description
 -|-
 `setDate(int year, int month, int day)` | Sets and persists the desired date. The month uses the usual numbering from [`Calendar`](https://developer.android.com/reference/java/util/Calendar.html#MONTH) (so January = 0, February = 1, etc.).
-PATTERN | The pattern that is used for parsing the default value.
-FORMAT | The date format that can be used to convert the saved value to [`Date`](https://developer.android.com/reference/java/util/Date.html) objects.
+`PATTERN` | The pattern that is used for parsing the default value.
+`FORMAT` | The date format that can be used to convert the saved value to [`Date`](https://developer.android.com/reference/java/util/Date.html) objects.
 
 ### Example
 ```xml
