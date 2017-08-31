@@ -6,7 +6,7 @@
 ---
 
 ## RingtonePreference
-_Available since `26.0.1.1`_
+_Available since `26.0.2.0`_
 
 A `Preference` that allows the user to choose a ringtone from those on the device. The chosen ringtone's URI will be persisted as a string.
 
@@ -51,7 +51,7 @@ Name | Description
 ---
 
 ## DatePickerPreference
-_Available since `26.0.1.1`_
+_Available since `26.0.2.0`_
 
 A `Preference` that allows the user to choose a date. The date is saved as a string in the usual format of Android: `MM/dd/yyyy` (e.g. 08/31/2017).
 
