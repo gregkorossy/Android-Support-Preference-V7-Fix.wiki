@@ -83,7 +83,7 @@ Name | Description
 `setMinDate(Date date)` | Sets the minimal date shown by this picker. Can be `null` to let the picker use the date set by the style or the default value (January 1, 1900).
 `getMaxDate()` | Returns the maximal date shown by this picker.
 `setMaxDate(Date date)` | Sets the maximal date shown by this picker. Can be `null` to let the picker use the date set by the style or the default value (December 31, 2100).
-`PATTERN` | The pattern that is used for parsing the default value.
+`PATTERN` | The pattern that is used for parsing the default and the persisted values.
 `FORMAT` | The date format that can be used to convert the saved value to [`Date`](https://developer.android.com/reference/java/util/Date.html) objects.
 
 ### Example
