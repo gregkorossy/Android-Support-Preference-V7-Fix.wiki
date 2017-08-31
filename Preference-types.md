@@ -96,3 +96,50 @@ Name | Description
     app:minDate="08/31/2017"
     app:summaryNoDate="Select a date" />
 ```
+
+---
+
+## TimePickerPreference
+_Available since `26.0.2.0`_
+
+A `Preference` that allows the user to choose a time. The time is saved as a string in the format of `HH:mm` (24-hour version where the hours could span 0-23, no matter what the locale is).
+
+### Package
+
+```gradle
+implementation 'com.takisoft.fix:preference-v7-datetimepicker:+'
+```
+
+### Attributes
+Name | Default value | Description
+-|-|-
+`app:hourFormat` | `auto` | The hour format that should be used by the picker. The possible values are `auto`, `h24`, and `h12` for auto, 24-hour, and 12-hour formats, respectively.
+`app:pickerTime` | `null` | The time shown by this picker if there's no `defaultValue` set and the user hadn't selected a time yet, in `HH:mm` format.
+`app:summaryNoTime` | `null` | The summary that should be displayed if no time is selected yet.
+`app:summaryTimePattern` | local format | The time pattern that will be used in the summary to format the selected time. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
+`android:defaultValue` | `null` | The default value of the preference. It should use the format `HH:mm` (e.g. 19:35).
+
+### Methods & fields
+Name | Description
+-|-
+`getTime()` | Returns the selected time. The date part should be discarded as it's not relevant here.
+`setTime(Date date)` | Sets and persists the desired time. Can be `null` to delete the time.
+`setTime(int hourOfDay, int minute)` | Sets and persists the desired time, in 24-hour format.
+`getPickerTime()` | Returns the default picker time described by `app:pickerTime`.
+`setPickerTime(Date date)` | Sets the desired picker time. Can be `null` to let the picker automatically use the current time.
+`getHourOfDay()` | Returns the hour of the day (a.k.a. 24-hour clock version). The range is 0-23, or -1 if the time is not set.
+`getMinute()` | Returns the minute of the hour. The range is 0-59, or -1 if the time is not set.
+`PATTERN` | The pattern that is used for parsing the default and the persisted values.
+`FORMAT` | The time format that can be used to convert the saved value to [`Date`](https://developer.android.com/reference/java/util/Date.html) objects.
+
+### Example
+```xml
+<TimePickerPreference
+    android:key="pref_time"
+    android:persistent="false"
+    android:summary="Selected time: %s"
+    android:title="TimePickerPreference"
+    app:hourFormat="auto"
+    app:pickerTime="19:35"
+    app:summaryNoTime="Select the perfect time" />
+```
