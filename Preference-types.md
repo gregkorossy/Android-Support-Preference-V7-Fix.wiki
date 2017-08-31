@@ -64,6 +64,9 @@ implementation 'com.takisoft.fix:preference-v7-datetimepicker:+'
 ### Attributes
 Name | Default value | Description
 -|-|-
+`app:pickerDate` | `null` | The date shown by this picker if there's no `defaultValue` set and the user hadn't selected a date yet, in `MM/dd/yyyy` format.
+`app:minDate` | `null` | The minimal date shown by this picker in `MM/dd/yyyy` format.
+`app:maxDate` | `null` | The maximal date shown by this picker in `MM/dd/yyyy` format.
 `app:summaryNoDate` | `null` | The summary that should be displayed if no date is selected yet.
 `app:summaryDatePattern` | local format | The date pattern that will be used in the summary to format the selected date. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
 `android:defaultValue` | `null` | The default value of the preference. It should use the format `MM/dd/yyyy` (e.g. 08/31/2017).
@@ -71,7 +74,15 @@ Name | Default value | Description
 ### Methods & fields
 Name | Description
 -|-
+`getDate()` | Returns the selected date.
+`setDate(Date date)` | Sets and persists the desired date. Can be `null` to delete the date.
 `setDate(int year, int month, int day)` | Sets and persists the desired date. The month uses the usual numbering from [`Calendar`](https://developer.android.com/reference/java/util/Calendar.html#MONTH) (so January = 0, February = 1, etc.).
+`getPickerDate()` | Returns the default picker date described by `app:pickerDate`.
+`setPickerDate(Date date)` | Sets the desired picker date. Can be `null` to let the picker automatically use the current date.
+`getMinDate()` | Returns the minimal date shown by this picker.
+`setMinDate(Date date)` | Sets the minimal date shown by this picker. Can be `null` to let the picker use the date set by the style or the default value (January 1, 1900).
+`getMaxDate()` | Returns the maximal date shown by this picker.
+`setMaxDate(Date date)` | Sets the maximal date shown by this picker. Can be `null` to let the picker use the date set by the style or the default value (December 31, 2100).
 `PATTERN` | The pattern that is used for parsing the default value.
 `FORMAT` | The date format that can be used to convert the saved value to [`Date`](https://developer.android.com/reference/java/util/Date.html) objects.
 
@@ -79,8 +90,9 @@ Name | Description
 ```xml
 <DatePickerPreference
     android:key="pref_date"
-    android:persistent="true"
+    android:persistent="false"
     android:summary="Selected date: %s"
     android:title="DatePickerPreference"
+    app:minDate="08/31/2017"
     app:summaryNoDate="Select a date" />
 ```
