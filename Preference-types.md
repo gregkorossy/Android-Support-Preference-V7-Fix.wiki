@@ -55,6 +55,8 @@ _Available since `26.0.2.0`_
 
 A `Preference` that allows the user to choose a date. The date is saved as a string in the usual format of Android: `MM/dd/yyyy` (e.g. 08/31/2017).
 
+> Uses [https://github.com/Gericop/DateTimePicker](https://github.com/Gericop/DateTimePicker) to provide material pickers on all supported platforms.
+
 ### Package
 
 ```gradle
@@ -103,6 +105,8 @@ Name | Description
 _Available since `26.0.2.0`_
 
 A `Preference` that allows the user to choose a time. The time is saved as a string in the format of `HH:mm` (24-hour version where the hours could span 0-23, no matter what the locale is).
+
+> Uses [https://github.com/Gericop/DateTimePicker](https://github.com/Gericop/DateTimePicker) to provide material pickers on all supported platforms.
 
 ### Package
 
