@@ -27,6 +27,7 @@ Name | Default value | Description
 `android:showDefault` | `true` | Whether to a show an item for the default sound/ringtone.
 `android:showSilent` | `true` | Whether to a show an item for 'Silent'.
 `app:showAdd` | `true` | Sets whether to show an item for 'Add new ringtone'. It requires the application to declare the `android.permission.WRITE_EXTERNAL_STORAGE` permission in the manifest. If that permission is not declared, the 'Add new ringtone' item will not be displayed in the list.
+`app:summaryHasRingtone` | `null` | The summary that should be displayed if a selected ringtone is present. It can contain a `%s` param for showing the selected ringtone's name.
 
 ### Methods & fields
 Name | Description
@@ -45,7 +46,8 @@ Name | Description
     android:showSilent="true"
     android:summary="Select a nice ringtone"
     android:title="RingtonePreference"
-    app:showAdd="true" />
+    app:showAdd="true"
+    app:summaryHasRingtone="The best ringtone: %s" />
 ```
 
 ---
@@ -69,7 +71,7 @@ Name | Default value | Description
 `app:pickerDate` | `null` | The date shown by this picker if there's no `defaultValue` set and the user hadn't selected a date yet, in `MM/dd/yyyy` format.
 `app:minDate` | `null` | The minimal date shown by this picker in `MM/dd/yyyy` format.
 `app:maxDate` | `null` | The maximal date shown by this picker in `MM/dd/yyyy` format.
-`app:summaryNoDate` | `null` | The summary that should be displayed if no date is selected yet.
+`app:summaryHasDate` | `null` | The summary that should be displayed if a selected date is present. It can contain a `%s` param for showing the selected date.
 `app:summaryDatePattern` | local format | The date pattern that will be used in the summary to format the selected date. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
 `android:defaultValue` | `null` | The default value of the preference. It should use the format `MM/dd/yyyy` (e.g. 08/31/2017).
 
@@ -93,10 +95,10 @@ Name | Description
 <DatePickerPreference
     android:key="pref_date"
     android:persistent="false"
-    android:summary="Selected date: %s"
+    android:summary="Select a date"
     android:title="DatePickerPreference"
     app:minDate="08/31/2017"
-    app:summaryNoDate="Select a date" />
+    app:summaryHasDate="Selected date: %s" />
 ```
 
 ---
@@ -119,7 +121,7 @@ Name | Default value | Description
 -|-|-
 `app:hourFormat` | `auto` | The hour format that should be used by the picker. The possible values are `auto`, `h24`, and `h12` for auto, 24-hour, and 12-hour formats, respectively.
 `app:pickerTime` | `null` | The time shown by this picker if there's no `defaultValue` set and the user hadn't selected a time yet, in `HH:mm` format.
-`app:summaryNoTime` | `null` | The summary that should be displayed if no time is selected yet.
+`app:summaryHasTime` | `null` | The summary that should be displayed if a selected time is present. It can contain a `%s` param for showing the selected time.
 `app:summaryTimePattern` | local format | The time pattern that will be used in the summary to format the selected time. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
 `android:defaultValue` | `null` | The default value of the preference. It should use the format `HH:mm` (e.g. 19:35).
 
@@ -141,11 +143,11 @@ Name | Description
 <TimePickerPreference
     android:key="pref_time"
     android:persistent="false"
-    android:summary="Selected time: %s"
+    android:summary="Select the perfect time"
     android:title="TimePickerPreference"
     app:hourFormat="auto"
     app:pickerTime="19:35"
-    app:summaryNoTime="Select the perfect time" />
+    app:summaryHasTime="Selected time: %s" />
 ```
 
 ---
