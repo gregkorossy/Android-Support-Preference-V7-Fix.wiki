@@ -2,6 +2,7 @@
 * [RingtonePreference](#ringtonepreference)
 * [DatePickerPreference](#datepickerpreference)
 * [TimePickerPreference](#timepickerpreference)
+* [ColorPickerPreference](#colorpickerpreference)
 
 ---
 
