@@ -147,3 +147,35 @@ Name | Description
     app:pickerTime="19:35"
     app:summaryNoTime="Select the perfect time" />
 ```
+
+---
+
+## ColorPickerPreference
+_Available since `26.1.0.0`_
+
+A `Preference` that allows the user to pick a color. The color is saved as an `int` value.
+
+> Uses [https://github.com/Gericop/ColorPicker](https://github.com/Gericop/ColorPicker) to provide the color picker dialog.
+
+### Package
+
+```gradle
+implementation 'com.takisoft.fix:preference-v7-colorpicker:+'
+```
+
+### Attributes
+TBD
+
+### Methods & fields
+TBD
+
+### Example
+```xml
+<ColorPickerPreference
+    android:dialogTitle="@string/color_picker_default_title"
+    android:key="pref_color"
+    android:persistent="false"
+    android:summary="Very nice color"
+    android:title="ColorPickerPreference"
+    app:size="small" />
+```
