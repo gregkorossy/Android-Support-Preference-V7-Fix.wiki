@@ -167,7 +167,14 @@ implementation 'com.takisoft.fix:preference-v7-colorpicker:+'
 ```
 
 ### Attributes
-TBD
+Name | Default value | Description
+-|-|-
+`app:currentColor` | `0` | The picker's current color.
+`app:colors` | `null` | The available colors. This is an `int` array that contains all of the selectable colors that should be displayed in the picker dialog.
+`app:sortColors` | `false` | Whether to automatically sort the supplied `colors` based on their HSV values.
+`app:colorDescriptions` | `null` | A `string` array that holds the description (i.e. the name) of the colors. This is useful for accessibility services.
+`app:columns` | `0` | The number of columns to show in the picker dialog. If it is less than or equals to `0`, the column count will be determined automatically using `FlexboxLayoutManager` from the [Flexbox for Android](https://github.com/google/flexbox-layout) project.
+`app:size` | `small` | The size of the color swatches in the picker dialog. It can be either `small` or `large`.
 
 ### Methods & fields
 TBD
