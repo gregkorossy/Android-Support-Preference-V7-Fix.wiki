@@ -27,8 +27,8 @@ Name | Default value | Description
 `android:ringtoneType` | `ringtone` | The sound type(s) that are shown in the picker.
 `android:showDefault` | `true` | Whether to a show an item for the default sound/ringtone.
 `android:showSilent` | `true` | Whether to a show an item for 'Silent'.
-`app:showAdd` | `true` | Sets whether to show an item for 'Add new ringtone'. It requires the application to declare the `android.permission.WRITE_EXTERNAL_STORAGE` permission in the manifest. If that permission is not declared, the 'Add new ringtone' item will not be displayed in the list.
-`app:summaryHasRingtone` | `null` | The summary that should be displayed if a selected ringtone is present. It can contain a `%s` param for showing the selected ringtone's name.
+`app:pref_showAdd` | `true` | Sets whether to show an item for 'Add new ringtone'. It requires the application to declare the `android.permission.WRITE_EXTERNAL_STORAGE` permission in the manifest. If that permission is not declared, the 'Add new ringtone' item will not be displayed in the list.
+`app:pref_summaryHasRingtone` | `null` | The summary that should be displayed if a selected ringtone is present. It can contain a `%s` param for showing the selected ringtone's name.
 
 ### Methods & fields
 Name | Description
@@ -47,8 +47,8 @@ Name | Description
     android:showSilent="true"
     android:summary="Select a nice ringtone"
     android:title="RingtonePreference"
-    app:showAdd="true"
-    app:summaryHasRingtone="The best ringtone: %s" />
+    app:pref_showAdd="true"
+    app:pref_summaryHasRingtone="The best ringtone: %s" />
 ```
 
 ---
@@ -69,11 +69,11 @@ implementation 'com.takisoft.fix:preference-v7-datetimepicker:+'
 ### Attributes
 Name | Default value | Description
 -|-|-
-`app:pickerDate` | `null` | The date shown by this picker if there's no `defaultValue` set and the user hadn't selected a date yet, in `MM/dd/yyyy` format.
-`app:minDate` | `null` | The minimal date shown by this picker in `MM/dd/yyyy` format.
-`app:maxDate` | `null` | The maximal date shown by this picker in `MM/dd/yyyy` format.
-`app:summaryHasDate` | `null` | The summary that should be displayed if a selected date is present. It can contain a `%s` param for showing the selected date.
-`app:summaryDatePattern` | local format | The date pattern that will be used in the summary to format the selected date. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
+`app:pref_pickerDate` | `null` | The date shown by this picker if there's no `defaultValue` set and the user hadn't selected a date yet, in `MM/dd/yyyy` format.
+`app:pref_minDate` | `null` | The minimal date shown by this picker in `MM/dd/yyyy` format.
+`app:pref_maxDate` | `null` | The maximal date shown by this picker in `MM/dd/yyyy` format.
+`app:pref_summaryHasDate` | `null` | The summary that should be displayed if a selected date is present. It can contain a `%s` param for showing the selected date.
+`app:pref_summaryDatePattern` | local format | The date pattern that will be used in the summary to format the selected date. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
 `android:defaultValue` | `null` | The default value of the preference. It should use the format `MM/dd/yyyy` (e.g. 08/31/2017).
 
 ### Methods & fields
@@ -82,7 +82,7 @@ Name | Description
 `getDate()` | Returns the selected date.
 `setDate(Date date)` | Sets and persists the desired date. Can be `null` to delete the date.
 `setDate(int year, int month, int day)` | Sets and persists the desired date. The month uses the usual numbering from [`Calendar`](https://developer.android.com/reference/java/util/Calendar.html#MONTH) (so January = 0, February = 1, etc.).
-`getPickerDate()` | Returns the default picker date described by `app:pickerDate`.
+`getPickerDate()` | Returns the default picker date described by `app:pref_pickerDate`.
 `setPickerDate(Date date)` | Sets the desired picker date. Can be `null` to let the picker automatically use the current date.
 `getMinDate()` | Returns the minimal date shown by this picker.
 `setMinDate(Date date)` | Sets the minimal date shown by this picker. Can be `null` to let the picker use the date set by the style or the default value (January 1, 1900).
@@ -98,8 +98,8 @@ Name | Description
     android:persistent="false"
     android:summary="Select a date"
     android:title="DatePickerPreference"
-    app:minDate="08/31/2017"
-    app:summaryHasDate="Selected date: %s" />
+    app:pref_minDate="08/31/2017"
+    app:pref_summaryHasDate="Selected date: %s" />
 ```
 
 ---
@@ -120,10 +120,10 @@ implementation 'com.takisoft.fix:preference-v7-datetimepicker:+'
 ### Attributes
 Name | Default value | Description
 -|-|-
-`app:hourFormat` | `auto` | The hour format that should be used by the picker. The possible values are `auto`, `h24`, and `h12` for auto, 24-hour, and 12-hour formats, respectively.
-`app:pickerTime` | `null` | The time shown by this picker if there's no `defaultValue` set and the user hadn't selected a time yet, in `HH:mm` format.
-`app:summaryHasTime` | `null` | The summary that should be displayed if a selected time is present. It can contain a `%s` param for showing the selected time.
-`app:summaryTimePattern` | local format | The time pattern that will be used in the summary to format the selected time. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
+`app:pref_hourFormat` | `auto` | The hour format that should be used by the picker. The possible values are `auto`, `h24`, and `h12` for auto, 24-hour, and 12-hour formats, respectively.
+`app:pref_pickerTime` | `null` | The time shown by this picker if there's no `defaultValue` set and the user hadn't selected a time yet, in `HH:mm` format.
+`app:pref_summaryHasTime` | `null` | The summary that should be displayed if a selected time is present. It can contain a `%s` param for showing the selected time.
+`app:pref_summaryTimePattern` | local format | The time pattern that will be used in the summary to format the selected time. If not set, the default format will be used based on the current locale. It can contain the usual formatting characters. See [`SimpleDateFormat`](https://developer.android.com/reference/java/text/SimpleDateFormat.html) for more details.
 `android:defaultValue` | `null` | The default value of the preference. It should use the format `HH:mm` (e.g. 19:35).
 
 ### Methods & fields
@@ -132,7 +132,7 @@ Name | Description
 `getTime()` | Returns the selected time. The date part should be discarded as it's not relevant here.
 `setTime(Date date)` | Sets and persists the desired time. Can be `null` to delete the time.
 `setTime(int hourOfDay, int minute)` | Sets and persists the desired time, in 24-hour format.
-`getPickerTime()` | Returns the default picker time described by `app:pickerTime`.
+`getPickerTime()` | Returns the default picker time described by `app:pref_pickerTime`.
 `setPickerTime(Date date)` | Sets the desired picker time. Can be `null` to let the picker automatically use the current time.
 `getHourOfDay()` | Returns the hour of the day (a.k.a. 24-hour clock version). The range is 0-23, or -1 if the time is not set.
 `getMinute()` | Returns the minute of the hour. The range is 0-59, or -1 if the time is not set.
@@ -146,9 +146,9 @@ Name | Description
     android:persistent="false"
     android:summary="Select the perfect time"
     android:title="TimePickerPreference"
-    app:hourFormat="auto"
-    app:pickerTime="19:35"
-    app:summaryHasTime="Selected time: %s" />
+    app:pref_hourFormat="auto"
+    app:pref_pickerTime="19:35"
+    app:pref_summaryHasTime="Selected time: %s" />
 ```
 
 ---
@@ -169,12 +169,12 @@ implementation 'com.takisoft.fix:preference-v7-colorpicker:+'
 ### Attributes
 Name | Default value | Description
 -|-|-
-`app:currentColor` | `0` | The picker's current color.
-`app:colors` | `null` | The available colors. This is an `int` array that contains all of the selectable colors that should be displayed in the picker dialog.
-`app:sortColors` | `false` | Whether to automatically sort the supplied `colors` based on their HSV values.
-`app:colorDescriptions` | `null` | A `string` array that holds the description (i.e. the name) of the colors. This is useful for accessibility services.
-`app:columns` | `0` | The number of columns to show in the picker dialog. If it is less than or equals to `0`, the column count will be determined automatically using `FlexboxLayoutManager` from the [Flexbox for Android](https://github.com/google/flexbox-layout) project.
-`app:size` | `small` | The size of the color swatches in the picker dialog. It can be either `small` or `large`.
+`app:pref_currentColor` | `0` | The picker's current color.
+`app:pref_colors` | `null` | The available colors. This is an `int` array that contains all of the selectable colors that should be displayed in the picker dialog.
+`app:pref_sortColors` | `false` | Whether to automatically sort the supplied `colors` based on their HSV values.
+`app:pref_colorDescriptions` | `null` | A `string` array that holds the description (i.e. the name) of the colors. This is useful for accessibility services.
+`app:pref_columns` | `0` | The number of columns to show in the picker dialog. If it is less than or equals to `0`, the column count will be determined automatically using `FlexboxLayoutManager` from the [Flexbox for Android](https://github.com/google/flexbox-layout) project.
+`app:pref_size` | `small` | The size of the color swatches in the picker dialog. It can be either `small` or `large`.
 
 ### Methods & fields
 TBD
@@ -187,5 +187,5 @@ TBD
     android:persistent="false"
     android:summary="Very nice color"
     android:title="ColorPickerPreference"
-    app:size="small" />
+    app:pref_size="small" />
 ```
