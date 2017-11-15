@@ -169,7 +169,7 @@ implementation 'com.takisoft.fix:preference-v7-colorpicker:+'
 ### Attributes
 Name | Default value | Description
 -|-|-
-`app:pref_currentColor` | `0` | The picker's current color.
+`app:pref_currentColor` | `0` | The picker's default color.
 `app:pref_colors` | `null` | The available colors. This is an `int` array that contains all of the selectable colors that should be displayed in the picker dialog.
 `app:pref_sortColors` | `false` | Whether to automatically sort the supplied `colors` based on their HSV values.
 `app:pref_colorDescriptions` | `null` | A `string` array that holds the description (i.e. the name) of the colors. This is useful for accessibility services.
