@@ -169,6 +169,7 @@ implementation 'com.takisoft.fix:preference-v7-colorpicker:+'
 ### Attributes
 Name | Default value | Description
 -|-|-
+`android:defaultValue` | `#000000` | The initial value of the preference. It uses [`Color.parseColor(...)`](https://developer.android.com/reference/android/graphics/Color.html#parseColor(java.lang.String)) internally to parse the value, so make sure the given string is formatted according to `Color.parseColor(...)`.
 `app:pref_currentColor` | `0` | The picker's default color.
 `app:pref_colors` | `null` | The available colors. This is an `int` array that contains all of the selectable colors that should be displayed in the picker dialog.
 `app:pref_sortColors` | `false` | Whether to automatically sort the supplied `colors` based on their HSV values.
@@ -182,6 +183,7 @@ TBD
 ### Example
 ```xml
 <ColorPickerPreference
+    android:defaultValue="#88C440"
     android:dialogTitle="@string/color_picker_default_title"
     android:key="pref_color"
     android:persistent="false"
