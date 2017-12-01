@@ -191,3 +191,39 @@ TBD
     android:title="ColorPickerPreference"
     app:pref_size="small" />
 ```
+
+---
+
+## AutoSummaryEditTextPreference
+_Available since `27.0.2.0`_
+
+A preference extending [`EditTextPreference`](https://developer.android.com/reference/android/support/v7/preference/EditTextPreference.html) that automatically displays the entered value as the summary.
+
+### Package
+
+(Available in the base package.)
+
+```gradle
+implementation 'com.takisoft.fix:preference-v7:+'
+```
+
+### Attributes
+Name | Default value | Description
+-|-|-
+`app:pref_summaryHasText` | `null` | The summary that should be displayed if a selected ringtone is present. It can contain a `%s` param for showing the entered value (or substitute text for passwords). If this attribute is not set, the user-entered value will replace the summary completely.
+`app:pref_summaryPasswordSubstitute` | `•` | The substitute character / string used for hiding passwords in the summary.
+`app:pref_summaryPasswordSubstituteLength` | `5` | The length of the substitute character / string used for hiding passwords. If this number is less than or equals to zero, the substitute texts length will be the actual value's length.
+
+### Example
+```xml
+<AutoSummaryEditTextPreference
+    android:dialogMessage="This is the dialog\'s message"
+    android:inputType="numberPassword"
+    android:key="auto_edit_text_test2"
+    android:persistent="false"
+    android:summary="Should be a number password input (it is now!)"
+    android:title="AutoSummaryEditTextPreference"
+    app:pref_summaryHasText="%s is a secret number"
+    app:pref_summaryPasswordSubstitute="\u00A9"
+    app:pref_summaryPasswordSubstituteLength="0" />
+```
