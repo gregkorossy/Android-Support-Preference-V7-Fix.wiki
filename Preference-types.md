@@ -3,6 +3,7 @@
 * [DatePickerPreference](#datepickerpreference)
 * [TimePickerPreference](#timepickerpreference)
 * [ColorPickerPreference](#colorpickerpreference)
+* [AutoSummaryEditTextPreference](#autosummaryedittextpreference)
 
 ---
 
