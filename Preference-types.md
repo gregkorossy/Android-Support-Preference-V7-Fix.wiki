@@ -4,6 +4,7 @@
 * [TimePickerPreference](#timepickerpreference)
 * [ColorPickerPreference](#colorpickerpreference)
 * [AutoSummaryEditTextPreference](#autosummaryedittextpreference)
+* [SimpleMenuPreference](#simplemenupreference)
 
 ---
 
@@ -227,4 +228,34 @@ Name | Default value | Description
     app:pref_summaryHasText="%s is a secret number"
     app:pref_summaryPasswordSubstitute="\u00A9"
     app:pref_summaryPasswordSubstituteLength="0" />
+```
+
+---
+
+## SimpleMenuPreference
+_Available since `27.0.2.0`_
+
+A preference displaying a [simple menu](https://material.io/guidelines/components/menus.html#menus-simple-menus), originally implemented by [RikkaW](https://github.com/RikkaW/MaterialPreference/tree/master/preference-simplemenu). On pre-Lollipop devices it falls back to a `ListPreference` as the older devices can't handle elevation and animation properly introduced in API 21.
+
+### Package
+
+```gradle
+implementation 'com.takisoft.fix:preference-v7-simplemenu:+'
+```
+
+### Attributes
+Name | Default value | Description
+-|-|-
+`app:nope` | `null` | test
+
+### Example
+```xml
+<SimpleMenuPreference
+    android:defaultValue="1"
+    android:entries="@array/pref_list_entries"
+    android:entryValues="@array/pref_list_values"
+    android:key="pref_simple_menu"
+    android:persistent="false"
+    android:summary="%s"
+    android:title="SimpleMenuPreference" />
 ```
