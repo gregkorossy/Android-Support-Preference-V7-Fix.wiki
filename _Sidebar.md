@@ -3,3 +3,4 @@
   * [DatePickerPreference](Preference-types#datepickerpreference)
   * [TimePickerPreference](Preference-types#timepickerpreference)
   * [ColorPickerPreference](Preference-types#colorpickerpreference)
+  * [AutoSummaryEditTextPreference](Preference-types#autosummaryedittextpreference)
