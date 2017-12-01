@@ -4,3 +4,4 @@
   * [TimePickerPreference](Preference-types#timepickerpreference)
   * [ColorPickerPreference](Preference-types#colorpickerpreference)
   * [AutoSummaryEditTextPreference](Preference-types#autosummaryedittextpreference)
+  * [SimpleMenuPreference](Preference-types#simplemenupreference)
